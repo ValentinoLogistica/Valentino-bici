@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f233c">
+<title>Valentino Logística | Encomiendas en Bicicleta</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b;line-height:1.5}
+header{background:#0f233c;color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2);border-bottom:3px solid #eab308}
+.nav{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:1.1rem;font-weight:800;display:flex;align-items:center;gap:10px;color:#fff}
+.btn-top{background:#eab308;color:#0f233c;padding:8px 16px;border-radius:99px;text-decoration:none;font-weight:800;font-size:.85rem}
+.hero{background:linear-gradient(135deg,#0f233c 0%,#1e3a5f 100%);color:#fff;padding:30px 16px;text-align:center;border-bottom:4px solid #eab308}
+.hero-logo{width:130px;height:130px;margin:0 auto 12px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.hero h1{margin:0 0 8px;font-size:1.8rem;line-height:1.2}
+.hero p{margin:0 auto 16px;max-width:580px;color:#e2e8f0;font-size:.98rem}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.b-pill{background:rgba(234,179,8,.18);border:1px solid #eab308;color:#fef08a;padding:5px 12px;border-radius:99px;font-size:.8rem;font-weight:700}
+.wrap{max-width:850px;margin:auto;padding:18px 14px}
+.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{margin:0 0 12px;font-size:1.22rem;color:#0f233c;border-left:4px solid #eab308;padding-left:10px}
+label{display:block;font-size:.85rem;font-weight:700;color:#475569;margin-top:10px}
+input,select{width:100%;padding:11px;margin-top:4px;border:1px solid #cbd5e1;border-radius:9px;font-size:1rem;background:#fff}
+.row{display:flex;gap:10px}.row>div{flex:1}
+@media(max-width:600px){.row{flex-direction:column;gap:0}}
+.price-box{background:#0f233c;border:2px solid #eab308;border-radius:12px;padding:14px;text-align:center;margin:16px 0}
+.price-box small{display:block;color:#fde047;font-weight:700;font-size:.85rem}
+.price-box span{font-size:2.1rem;font-weight:800;color:#fff}
+.btn-gold{display:block;width:100%;background:#eab308;color:#0f233c;border:none;border-radius:10px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;text-align:center}
+.btn-wa{display:block;width:100%;background:#16a34a;color:#fff;border:none;border-radius:10px;padding:14px;font-size:1.05rem;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;margin-top:10px}
+.btn-navy{display:block;width:100%;background:#0f233c;color:#fff;border:none;border-radius:10px;padding:12px;font-size:.98rem;font-weight:700;cursor:pointer;text-align:center;margin-top:8px}
+#comp-box{display:none;border:2px dashed #0f233c;background:#fffbeb;border-radius:14px;padding:18px;margin-top:16px}
+.comp-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #eab308;padding-bottom:10px;margin-bottom:10px}
+.comp-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #fde68a;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.zone-item{background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #e2e8f0;border-left:4px solid #eab308}
+.zone-item b{color:#0f233c;display:block;margin-bottom:4px}
+.zone-item span{font-size:.85rem;color:#475569}
+footer{background:#0f233c;color:#cbd5e1;text-align:center;padding:24px 14px;font-size:.85rem;border-top:3px solid #eab308}
+footer a{color:#fde047;font-weight:700;text-decoration:none}
+@media print{header,.hero,#form-box,#zonas-box,footer,.no-print{display:none!important}#comp-box{display:block!important;border:2px solid #000;background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="#0f233c" stroke="#eab308" stroke-width="8"/><circle cx="100" cy="100" r="82" fill="none" stroke="#eab308" stroke-width="3"/><text x="100" y="116" text-anchor="middle" fill="#eab308" font-size="54" font-weight="900">VL</text></svg>
+      <span>VALENTINO LOGÍSTICA</span>
+    </div>
+    <a href="#cotizar" class="btn-top">Cotizar y Encargar</a>
+  </div>
+</header>
+<section class="hero">
+  <svg class="hero-logo" viewBox="0 0 220 220">
+    <defs>
+      <path id="topArc" d="M 32,110 A 78,78 0 1,1 188,110"/>
+      <path id="botArc" d="M 24,112 A 86,86 0 0,0 196,112"/>
+    </defs>
+    <circle cx="110" cy="110" r="105" fill="#0f233c" stroke="#eab308" stroke-width="6"/>
+    <circle cx="110" cy="110" r="95" fill="none" stroke="#eab308" stroke-width="2.5"/>
+    <circle cx="110" cy="110" r="64" fill="#1e3a5f" stroke="#eab308" stroke-width="4"/>
+    <text fill="#ffffff" font-size="21" font-weight="900" letter-spacing="2"><textPath href="#topArc" startOffset="50%" text-anchor="middle">VALENTINO</textPath></text>
+    <text fill="#eab308" font-size="11.5" font-weight="800" letter-spacing="1"><textPath href="#botArc" startOffset="50%" text-anchor="middle">LOGÍSTICA • PAQUETERÍA Y ENCOMIENDAS</textPath></text>
+    <g stroke="#eab308" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="84" cy="130" r="16"/><circle cx="136" cy="130" r="16"/>
+      <polyline points="84,130 102,108 124,108 136,130"/><polyline points="102,108 110,130 124,108"/>
+      <line x1="98" y1="101" x2="107" y2="101"/><polyline points="121,98 127,98 124,108"/>
+      <rect x="93" y="83" width="16" height="14" rx="2" fill="#eab308"/>
+    </g>
+  </svg>
+  <div class="badges">
+    <span class="b-pill">⚡ Cotización Instantánea</span>
+    <span class="b-pill">🧾 Comprobante Digital</span>
+    <span class="b-pill">📦 Hasta 10 kg</span>
+  </div>
+  <h1>Paquetería y Encomiendas en Bicicleta</h1>
+  <p>Cotizá tu envío al instante, generá tu comprobante de encargo y coordiná el retiro en minutos.</p>
+</section>
+<div class="wrap">
+  <div id="cotizar" class="card">
+    <div id="form-box">
+      <h2>🧮 Cotizá y Encargá tu Envío</h2>
+      <div class="row">
+        <div>
+          <label>Tu nombre o Comercio (*):</label>
+          <input id="c-nom" placeholder="Ej: Tienda María / Juan">
+        </div>
+        <div>
+          <label>Teléfono del Destinatario:</label>
+          <input type="tel" id="c-tel" placeholder="Ej: 1122334455">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Corredor / Destino (*):</label>
+          <select id="c-zona" onchange="calc()">
+            <option value="5000" data-nom="Zona 1: Malvinas Argentinas">Zona 1: Malvinas Argentinas (Local) - $5.000</option>
+            <option value="7000" data-nom="Zona 2: Cercanía">Zona 2: San Miguel / J.C. Paz / Torcuato - $7.000</option>
+            <option value="9500" data-nom="Zona 3: Pilar / Norte">Zona 3: Pilar / Zona Norte (S. Isidro / Tigre) - $9.500</option>
+            <option value="10000" data-nom="Zona 4: Zona Oeste">Zona 4: Zona Oeste (Moreno / Morón) - $10.000</option>
+            <option value="9500" data-nom="Zona 5: CABA">Zona 5: CABA (Capital Federal) - $9.500</option>
+          </select>
+        </div>
+        <div>
+          <label>Tipo de paquete (Máx. 10 kg):</label>
+          <select id="c-peso" onchange="calc()">
+            <option value="0">Sobre / Paquete chico (hasta 3 kg)</option>
+            <option value="1000">Paquete mediano (3 a 7 kg) (+$1.000)</option>
+            <option value="2000">Paquete grande (7 a 10 kg) (+$2.000)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Dirección de Retiro (Localidad y calle) (*):</label>
+          <input id="c-ret" placeholder="Ej: Grand Bourg, Av. Seguí 1200">
+        </div>
+        <div>
+          <label>Dirección de Entrega (Localidad y calle) (*):</label>
+          <input id="c-ent" placeholder="Ej: Tortuguitas / San Isidro...">
+        </div>
+      </div>
+      <label>Monto a cobrar al destinatario (COD) - Dejá 0 si ya está pago:</label>
+      <input type="number" id="c-cod" value="0" placeholder="0">
+
+      <div class="price-box">
+        <small id="z-desc">Tarifa estimada - Zona 1: Malvinas Argentinas</small>
+        <span id="p-tot">$5.000</span>
+      </div>
+      <button class="btn-gold" onclick="confirmarEncargo()">✅ Confirmar Encargo y Generar Comprobante</button>
+    </div>
+
+    <div id="comp-box">
+      <div class="comp-head">
+        <div>
+          <strong style="color:#0f233c;font-size:1.1rem">🧾 COMPROBANTE DE ENCARGO</strong><br>
+          <small style="color:#475569">Valentino Logística · Encomiendas en Bici</small>
+        </div>
+        <div style="text-align:right">
+          <span id="cp-id" style="background:#0f233c;color:#fde047;padding:4px 10px;border-radius:8px;font-weight:800;font-size:.95rem">VL-0000</span><br>
+          <small id="cp-fecha" style="color:#475569"></small>
+        </div>
+      </div>
+      <div class="comp-row"><span>Cliente / Remitente:</span><b id="cp-nom"></b></div>
+      <div class="comp-row"><span>Corredor:</span><b id="cp-zona"></b></div>
+      <div class="comp-row"><span>Retiro:</span><b id="cp-ret"></b></div>
+      <div class="comp-row"><span>Entrega:</span><b id="cp-ent"></b></div>
+      <div class="comp-row"><span>Tel. Destinatario:</span><b id="cp-tel"></b></div>
+      <div class="comp-row"><span>Bulto:</span><b id="cp-peso"></b></div>
+      <div class="comp-row"><span>Cobro en destino (COD):</span><b id="cp-cod"></b></div>
+      <div class="comp-row" style="font-size:1.1rem;border-bottom:none;padding-top:10px">
+        <span>TOTAL ENVÍO:</span><b id="cp-tot" style="color:#0f233c;font-size:1.25rem"></b>
+      </div>
+      <div class="no-print">
+        <a id="btn-wa-link" href="#" target="_blank" class="btn-wa">📲 1. Enviar Comprobante por WhatsApp</a>
+        <button class="btn-navy" onclick="window.print()">🖨️ 2. Guardar / Imprimir Comprobante</button>
+        <button class="btn-gold" style="margin-top:8px" onclick="nuevoPedido()">🔄 Hacer Otro Envío</button>
+      </div>
+    </div>
+  </div>
+  <div id="zonas-box" class="card">
+    <h2>🗺️ Zonas de Cobertura y Días de Ruta</h2>
+    <div class="grid">
+      <div class="zone-item"><b>Zona 1 · Malvinas Argentinas</b><span>Grand Bourg, Tortuguitas, Pablo Nogués, Los Polvorines, Tierras Altas, Sourdeaux. <b>(Lun a Sáb - En el día)</b></span></div>
+      <div class="zone-item"><b>Zona 2 · Cercanía</b><span>San Miguel, Muñiz, Bella Vista, José C. Paz, Don Torcuato, Del Viso. <b>(Lun a Sáb - En el día)</b></span></div>
+      <div class="zone-item"><b>Zona 3 · Pilar y Zona Norte</b><span>Pilar Centro, Derqui, Pacheco, Tigre, San Fernando, San Isidro, Martínez, Vte. López. <b>(Mar y Jue)</b></span></div>
+      <div class="zone-item"><b>Zona 4 · Zona Oeste</b><span>Hurlingham, Ituzaingó, Morón, Castelar, Paso del Rey, Moreno. <b>(Mié y Vie)</b></span></div>
+      <div class="zone-item"><b>Zona 5 · CABA</b><span>Todos los barrios de Capital Federal (servicio intermodal ágil). <b>(Mié y Vie)</b></span></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><b>VALENTINO LOGÍSTICA</b> · Paquetería y Encomiendas en Bicicleta (Máx. 10 kg · 09:00 a 18:30 hs)</p>
+  <p><a href="app.html">🔐 Acceso Operativo (App Interna)</a></p>
+</footer>
+
+<script>
+const TELEFONO_WA = '5491127147864';
+
+function calc() {
+  let sel = document.getElementById('c-zona');
+  let base = parseInt(sel.value, 10);
+  let extra = parseInt(document.getElementById('c-peso').value, 10);
+  let nomZona = sel.options[sel.selectedIndex].getAttribute('data-nom');
+  let total = base + extra;
+  document.getElementById('z-desc').innerText = 'Tarifa estimada - ' + nomZona;
+  document.getElementById('p-tot').innerText = '$' + total.toLocaleString('es-AR');
+  return total;
+}
+
+function confirmarEncargo() {
+  let nom = document.getElementById('c-nom').value.trim();
+  let ret = document.getElementById('c-ret').value.trim();
+  let ent = document.getElementById('c-ent').value.trim();
+  if (!nom || !ret || !ent) {
+    alert('Por favor completá tu nombre, dirección de retiro y dirección de entrega.');
+    return;
+  }
+
+  let totalNum = calc();
+  let sel = document.getElementById('c-zona');
+  let nomZona = sel.options[sel.selectedIndex].getAttribute('data-nom');
+  let pesoTxt = document.getElementById('c-peso').options[document.getElementById('c-peso').selectedIndex].text;
+  let tel = document.getElementById('c-tel').value.replace(/\D/g, '');
+  let codNum = parseFloat(document.getElementById('c-cod').value) || 0;
+
+  let codigo = 'VL-' + Math.floor(1000 + Math.random() * 9000);
+  let ahora = new Date();
+  let fechaStr = ahora.toLocaleDateString() + ' ' + ahora.toLocaleTimeString().slice(0, 5);
+
+  document.getElementById('cp-id').innerText = codigo;
+  document.getElementById('cp-fecha').innerText = fechaStr;
+  document.getElementById('cp-nom').innerText = nom;
+  document.getElementById('cp-zona').innerText = nomZona;
+  document.getElementById('cp-ret').innerText = ret;
+  document.getElementById('cp-ent').innerText = ent;
+  document.getElementById('cp-tel').innerText = tel || 'No informado';
+  document.getElementById('cp-peso').innerText = pesoTxt;
+  document.getElementById('cp-cod').innerText = codNum > 0 ? '$' + codNum.toLocaleString('es-AR') : 'No (Envío pago)';
+  document.getElementById('cp-tot').innerText = '$' + totalNum.toLocaleString('es-AR');
+
+  let baseUrl = window.location.href.split('?')[0].replace('index.html', '');
+  if (!baseUrl.endsWith('/')) baseUrl += '/';
+  let params = new URLSearchParams({
+    id: codigo,
+    cli: nom,
+    zona: nomZona,
+    tar: totalNum,
+    ret: ret,
+    ent: ent,
+    tel: tel,
+    cod: codNum
+  });
+  let linkAutocarga = baseUrl + 'app.html?' + params.toString();
+
+  let textoWA = `🚲 *COMPROBANTE ${codigo} - VALENTINO LOGÍSTICA*\n` +
+                `👤 *Cliente:* ${nom}\n` +
+                `🗺️ *Corredor:* ${nomZona}\n` +
+                `📍 *Retiro:* ${ret}\n` +
+                `🏁 *Entrega:* ${ent}\n` +
+                `📱 *Tel. Destinatario:* ${tel || '-'}\n` +
+                `💵 *Cobrar COD:* $${codNum}\n` +
+                `💰 *Tarifa Envío:* $${totalNum}\n\n` +
+                `⚡ *Cargar automático en App:*\n${linkAutocarga}`;
+
+  document.getElementById('btn-wa-link').href = 'https://wa.me' + TELEFONO_WA + '?text=' + encodeURIComponent(textoWA);
+  document.getElementById('form-box').style.display = 'none';
+  document.getElementById('comp-box').style.display = 'block';
+}
+
+function nuevoPedido() {
+  document.getElementById('comp-box').style.display = 'none';
+  document.getElementById('form-box').style.display = 'block';
+}
+
+calc();
+</script>
+</body>
+</html>

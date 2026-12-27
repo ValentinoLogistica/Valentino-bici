@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f233c">
+<title>Valentino Logística | Panel Operativo</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#f1f5f9;color:#1e293b;padding-bottom:75px}
+header{background:#0f233c;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:3px solid #eab308}
+header h1{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.head-right{display:flex;align-items:center;gap:6px}
+.badge{background:#eab308;color:#0f233c;padding:4px 10px;border-radius:99px;font-size:.8rem;font-weight:800}
+.btn-web{background:rgba(255,255,255,.15);color:#fff;border:1px solid #eab308;padding:4px 10px;border-radius:99px;font-size:.78rem;font-weight:700;text-decoration:none}
+.wrap{padding:14px;max-width:650px;margin:auto}
+.scr{display:none}.scr.on{display:block}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;font-size:1.1rem;color:#0f233c;border-left:4px solid #eab308;padding-left:8px}
+label{display:block;font-size:.82rem;color:#475569;margin-top:8px;font-weight:700}
+input,select{width:100%;padding:10px;margin-top:4px;border:1px solid #cbd5e1;border-radius:8px;font-size:.98rem;background:#fff}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;font-size:.98rem;font-weight:800;cursor:pointer;margin-top:10px}
+.b-navy{background:#0f233c;color:#fff}
+.b-gold{background:#eab308;color:#0f233c}
+.b-green{background:#16a34a;color:#fff}
+.b-red{background:#dc2626;color:#fff}
+.b-sm{padding:6px 10px;font-size:.8rem;width:auto;margin:0;border-radius:7px}
+.env-card{border:1px solid #e2e8f0;border-left:5px solid #eab308;border-radius:10px;padding:12px;margin-bottom:10px;background:#f8fafc}
+.env-card.ret{border-left-color:#3b82f6}
+.env-card.ent{border-left-color:#16a34a;opacity:.85}
+.tag{display:inline-block;padding:3px 8px;border-radius:6px;font-size:.75rem;font-weight:800}
+.t-pen{background:#fef3c7;color:#b45309}
+.t-ret{background:#dbeafe;color:#1d4ed8}
+.t-ent{background:#dcfce7;color:#15803d}
+.actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tot-box{background:#0f233c;border:2px solid #eab308;border-radius:12px;padding:14px;text-align:center;color:#fff;margin-bottom:10px}
+.tot-box span{font-size:1.9rem;font-weight:800;color:#fde047;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f233c;display:flex;border-top:2px solid #eab308;height:64px;z-index:10}
+nav button{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.75rem;color:#cbd5e1;font-weight:700;cursor:pointer}
+nav button.on{color:#fde047;background:rgba(234,179,8,.15)}
+nav button span{font-size:1.25rem}
+#pin-scr{position:fixed;inset:0;background:#0f233c;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
+.pin-card{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:380px;text-align:center;border:3px solid #eab308}
+</style>
+</head>
+<body>
+<div id="pin-scr">
+  <div class="pin-card">
+    <svg width="75" height="75" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="#0f233c" stroke="#eab308" stroke-width="8"/><circle cx="100" cy="100" r="82" fill="none" stroke="#eab308" stroke-width="3"/><text x="100" y="116" text-anchor="middle" fill="#eab308" font-size="54" font-weight="900">VL</text></svg>
+    <h2 style="border:none;padding:0;margin:8px 0;text-align:center">Valentino Logística</h2>
+    <p style="font-size:.85rem;color:#64748b;margin:0 0 12px">Acceso operativo de repartos</p>
+    <input type="password" id="pin-in" placeholder="Ingresá tu PIN (2026)" style="text-align:center;font-size:1.2rem;letter-spacing:3px">
+    <button class="btn b-gold" onclick="entrarPin()">🔓 Ingresar al Panel</button>
+    <a href="index.html" style="display:block;margin-top:12px;font-size:.82rem;color:#0f233c;font-weight:700;text-decoration:none">← Volver a la página web</a>
+  </div>
+</div>
+
+<header>
+  <h1>
+    <svg width="30" height="30" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="#0f233c" stroke="#eab308" stroke-width="10"/><text x="100" y="118" text-anchor="middle" fill="#eab308" font-size="60" font-weight="900">VL</text></svg>
+    Mi Ruta
+  </h1>
+  <div class="head-right">
+    <a href="index.html" class="btn-web">🌐 Web</a>
+    <div class="badge" id="b-activos">0 Activos</div>
+  </div>
+</header>
+<div class="wrap">
+  <div id="s-ruta" class="scr on">
+    <div class="card">
+      <h2>🚲 Envíos en Curso</h2>
+      <div id="lista-ruta"></div>
+    </div>
+  </div>
+
+  <div id="s-nuevo" class="scr">
+    <div class="card">
+      <h2>📦 Cargar Nueva Encomienda</h2>
+      <label>Cliente / Comercio que envía:</label>
+      <input id="e-cli" placeholder="Ej: Tienda María">
+      <div class="row">
+        <div>
+          <label>Corredor / Zona:</label>
+          <select id="e-zona" onchange="autoPrecio()">
+            <option value="5000">Zona 1: Malvinas Arg.</option>
+            <option value="7000">Zona 2: Cercanía</option>
+            <option value="9500">Zona 3: Pilar / Norte</option>
+            <option value="10000">Zona 4: Zona Oeste</option>
+            <option value="9500">Zona 5: CABA</option>
+          </select>
+        </div>
+        <div>
+          <label>Tarifa Envío ($):</label>
+          <input type="number" id="e-tar" value="5000">
+        </div>
+      </div>
+      <label>Dirección de Retiro:</label>
+      <input id="e-ret" placeholder="Localidad y calle de retiro">
+      <label>Dirección de Entrega:</label>
+      <input id="e-ent" placeholder="Localidad y calle de entrega">
+      <div class="row">
+        <div>
+          <label>Tel. Destinatario (opcional):</label>
+          <input type="tel" id="e-tel" placeholder="1122334455">
+        </div>
+        <div>
+          <label>Cobrar producto en destino ($):</label>
+          <input type="number" id="e-cod" value="0">
+        </div>
+      </div>
+      <button class="btn b-gold" onclick="agregarEnvio()">➕ Agregar a la Ruta</button>
+    </div>
+  </div>
+
+  <div id="s-caja" class="scr">
+    <div class="card">
+      <h2>💰 Recaudación de Hoy (Entregados)</h2>
+      <div class="tot-box">
+        <small>GANANCIA EN ENVÍOS HOY</small>
+        <span id="tot-env">$0</span>
+        <div id="tot-cod" style="font-size:.88rem;color:#cbd5e1;margin-top:4px">A rendir a comercios (COD): $0</div>
+      </div>
+      <div id="lista-ent"></div>
+      <button class="btn b-red" onclick="reiniciarDia()">🗑️ Reiniciar Caja del Día</button>
+    </div>
+    <div class="card">
+      <h2>🛡️ Copia de Seguridad</h2>
+      <button class="btn b-navy" onclick="descargarBackup()">⬇️ Descargar Respaldo (.json)</button>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button id="n-ruta" class="on" onclick="ver('ruta')"><span>🚲</span>Ruta</button>
+  <button id="n-nuevo" onclick="ver('nuevo')"><span>➕</span>Cargar</button>
+  <button id="n-caja" onclick="ver('caja')"><span>💰</span>Caja</button>
+</nav>
+<script>
+const PIN_ACCESO = '2026';
+let envios = JSON.parse(localStorage.getItem('vl_envios') || '[]');
+
+function entrarPin() {
+  if (document.getElementById('pin-in').value.trim() === PIN_ACCESO) {
+    sessionStorage.setItem('vl_ok', '1');
+    document.getElementById('pin-scr').style.display = 'none';
+  } else {
+    alert('PIN incorrecto.');
+  }
+}
+if (sessionStorage.getItem('vl_ok') === '1') {
+  document.getElementById('pin-scr').style.display = 'none';
+}
+
+function guardar() {
+  localStorage.setItem('vl_envios', JSON.stringify(envios));
+  render();
+}
+
+function ver(id) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById('s-' + id).classList.add('on');
+  document.getElementById('n-' + id).classList.add('on');
+  render();
+}
+
+function autoPrecio() {
+  document.getElementById('e-tar').value = document.getElementById('e-zona').value;
+}
+
+function agregarEnvio() {
+  let cli = document.getElementById('e-cli').value.trim();
+  let sel = document.getElementById('e-zona');
+  let zona = sel.options[sel.selectedIndex].text;
+  let tar = parseFloat(document.getElementById('e-tar').value) || 0;
+  let ret = document.getElementById('e-ret').value.trim();
+  let ent = document.getElementById('e-ent').value.trim();
+  let tel = document.getElementById('e-tel').value.replace(/\D/g, '');
+  let cod = parseFloat(document.getElementById('e-cod').value) || 0;
+
+  if (!cli || !ret || !ent) return alert('Completá cliente, dirección de retiro y dirección de entrega.');
+
+  envios.unshift({
+    id: Date.now(),
+    fecha: new Date().toLocaleDateString(),
+    hora: new Date().toLocaleTimeString().slice(0, 5),
+    cli, zona, tar, ret, ent, tel, cod,
+    est: 'pendiente'
+  });
+
+  ['e-cli', 'e-ret', 'e-ent', 'e-tel'].forEach(i => document.getElementById(i).value = '');
+  document.getElementById('e-cod').value = '0';
+  guardar();
+  ver('ruta');
+}
+
+function cambiarEstado(id, nuevoEst) {
+  let e = envios.find(x => x.id === id);
+  if (!e) return;
+  e.est = nuevoEst;
+  if (nuevoEst === 'entregado') {
+    e.fecha = new Date().toLocaleDateString();
+    e.hora = new Date().toLocaleTimeString().slice(0, 5);
+  }
+  guardar();
+}
+
+function borrarEnvio(id) {
+  if (confirm('¿Eliminar este envío?')) {
+    envios = envios.filter(x => x.id !== id);
+    guardar();
+  }
+}
+
+function abrirMapa(dir) {
+  window.open('https://google.com' + encodeURIComponent(dir + ', Buenos Aires'), '_blank');
+}
+
+function avisarDest(tel, cli) {
+  if (!tel) return alert('Este envío no tiene teléfono cargado.');
+  let num = tel.startsWith('54') ? tel : '549' + tel;
+  let msg = encodeURIComponent(`Hola! Soy de *Valentino Logística*. Estoy en camino con tu paquete de *${cli}* 🚲📦`);
+  window.open('https://wa.me' + num + '?text=' + msg, '_blank');
+}
+
+function reiniciarDia() {
+  let hoy = new Date().toLocaleDateString();
+  if (!envios.some(x => x.est === 'entregado' && x.fecha === hoy)) return alert('No hay entregas cerradas hoy.');
+  if (confirm('¿Reiniciar la caja de hoy a $0?\nLos envíos pendientes o en camino seguirán en tu ruta.')) {
+    envios = envios.filter(x => !(x.est === 'entregado' && x.fecha === hoy));
+    guardar();
+  }
+}
+
+function descargarBackup() {
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(envios)], { type: 'application/json' }));
+  a.download = 'respaldo-valentino-logistica.json';
+  a.click();
+}
+
+function render() {
+  let activos = envios.filter(x => x.est !== 'entregado');
+  document.getElementById('b-activos').innerText = activos.length + ' Activos';
+
+  document.getElementById('lista-ruta').innerHTML = activos.map(e => {
+    let esRet = e.est === 'retirado';
+    let dirActiva = esRet ? e.ent : e.ret;
+    return `<div class="env-card ${esRet ? 'ret' : ''}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>${e.cli}</b>
+        <span class="tag ${esRet ? 't-ret' : 't-pen'}">${esRet ? '🚲 EN CAMINO' : '⏳ PENDIENTE RETIRO'}</span>
+      </div>
+      <div style="font-size:.82rem;color:#475569;margin-top:4px">${e.zona} · Envío: <b>$${e.tar}</b> ${e.cod > 0 ? '| Cobrar COD: <b>$' + e.cod + '</b>' : ''}</div>
+      <div style="font-size:.88rem;margin-top:6px">
+        <div>📍 <b>Retiro:</b> ${e.ret}</div>
+        <div>🏁 <b>Entrega:</b> ${e.ent}</div>
+      </div>
+      <div class="actions">
+        ${!esRet ? `<button class="btn b-navy b-sm" onclick="cambiarEstado(${e.id},'retirado')">📦 Marcar Retirado</button>` : `<button class="btn b-green b-sm" onclick="cambiarEstado(${e.id},'entregado')">✅ Marcar Entregado</button>`}
+        <button class="btn b-gold b-sm" onclick="abrirMapa('${dirActiva.replace(/'/g, '')}')">🗺️ GPS</button>
+        ${e.tel ? `<button class="btn b-green b-sm" onclick="avisarDest('${e.tel}','${e.cli.replace(/'/g, '')}')">💬 Avisar</button>` : ''}
+        <button class="btn b-red b-sm" onclick="borrarEnvio(${e.id})">X</button>
+      </div>
+    </div>`;
+  }).join('') || '<p style="color:#64748b;text-align:center">No tenés envíos activos. Tocá <b>+ Cargar</b> abajo para agregar uno.</p>';
+
+  let hoy = new Date().toLocaleDateString();
+  let cerrados = envios.filter(x => x.est === 'entregado' && x.fecha === hoy);
+  document.getElementById('tot-env').innerText = '$' + cerrados.reduce((a, b) => a + b.tar, 0).toLocaleString('es-AR');
+  document.getElementById('tot-cod').innerText = 'A rendir a comercios (COD): $' + cerrados.reduce((a, b) => a + b.cod, 0).toLocaleString('es-AR');
+
+  document.getElementById('lista-ent').innerHTML = cerrados.map(e => `
+    <div class="env-card ent">
+      <div style="display:flex;justify-content:space-between">
+        <b>${e.cli} (${e.hora})</b>
+        <b>+$${e.tar}</b>
+      </div>
+      <small style="color:#475569">${e.ent} ${e.cod > 0 ? '· Cobrado COD: $' + e.cod : ''}</small>
+    </div>
+  `).join('') || '<p style="color:#64748b;text-align:center">Sin entregas cerradas hoy.</p>';
+}
+
+(function recibirDesdeWeb() {
+  let q = new URLSearchParams(window.location.search);
+  if (q.has('cli') && q.has('ret') && q.has('ent')) {
+    let codComprobante = q.get('id') || ('VL-' + Math.floor(1000 + Math.random() * 9000));
+    if (!envios.some(x => x.codigo === codComprobante)) {
+      envios.unshift({
+        id: Date.now(),
+        codigo: codComprobante,
+        fecha: new Date().toLocaleDateString(),
+        hora: new Date().toLocaleTimeString().slice(0, 5),
+        cli: '[' + codComprobante + '] ' + q.get('cli'),
+        zona: q.get('zona') || 'Zona 1',
+        tar: parseFloat(q.get('tar')) || 0,
+        ret: q.get('ret'),
+        ent: q.get('ent'),
+        tel: q.get('tel') || '',
+        cod: parseFloat(q.get('cod')) || 0,
+        est: 'pendiente'
+      });
+      localStorage.setItem('vl_envios', JSON.stringify(envios));
+      sessionStorage.setItem('vl_ok', '1');
+      document.getElementById('pin-scr').style.display = 'none';
+      alert('✅ ¡Encargo ' + codComprobante + ' cargado automáticamente en tu ruta!');
+    }
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+})();
+
+render();
+</script>
+</body>
+</html>
