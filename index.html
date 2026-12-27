@@ -175,19 +175,19 @@ footer a{color:#fde047;font-weight:700;text-decoration:none}
 
 <footer>
   <p><b>VALENTINO LOGÍSTICA</b> · Paquetería y Encomiendas en Bicicleta (Máx. 10 kg · 09:00 a 18:30 hs)</p>
-  <p><a href="app.html">🔐 Acceso Operativo (App Interna)</a></p>
+  <p><a href="app.html">Acceso Operativo (App Interna)</a></p>
 </footer>
 
 <script>
-const TELEFONO_WA = '5491127147864';
+const TELEFONO_WA = '5491127147864'; 
 
 function calc() {
   let sel = document.getElementById('c-zona');
   let base = parseInt(sel.value, 10);
   let extra = parseInt(document.getElementById('c-peso').value, 10);
-  let nomZona = sel.options[sel.selectedIndex].getAttribute('data-nom');
+  let nonZona = sel.options[sel.selectedIndex].getAttribute('data-nom');
   let total = base + extra;
-  document.getElementById('z-desc').innerText = 'Tarifa estimada - ' + nomZona;
+  document.getElementById('z-desc').innerText = 'Tarifa estimada - ' + nonZona;
   document.getElementById('p-tot').innerText = '$' + total.toLocaleString('es-AR');
   return total;
 }
@@ -203,7 +203,7 @@ function confirmarEncargo() {
 
   let totalNum = calc();
   let sel = document.getElementById('c-zona');
-  let nomZona = sel.options[sel.selectedIndex].getAttribute('data-nom');
+  let nonZona = sel.options[sel.selectedIndex].getAttribute('data-nom');
   let pesoTxt = document.getElementById('c-peso').options[document.getElementById('c-peso').selectedIndex].text;
   let tel = document.getElementById('c-tel').value.replace(/\D/g, '');
   let codNum = parseFloat(document.getElementById('c-cod').value) || 0;
@@ -215,7 +215,7 @@ function confirmarEncargo() {
   document.getElementById('cp-id').innerText = codigo;
   document.getElementById('cp-fecha').innerText = fechaStr;
   document.getElementById('cp-nom').innerText = nom;
-  document.getElementById('cp-zona').innerText = nomZona;
+  document.getElementById('cp-zona').innerText = nonZona;
   document.getElementById('cp-ret').innerText = ret;
   document.getElementById('cp-ent').innerText = ent;
   document.getElementById('cp-tel').innerText = tel || 'No informado';
@@ -228,7 +228,7 @@ function confirmarEncargo() {
   let params = new URLSearchParams({
     id: codigo,
     cli: nom,
-    zona: nomZona,
+    zona: nonZona,
     tar: totalNum,
     ret: ret,
     ent: ent,
@@ -237,17 +237,22 @@ function confirmarEncargo() {
   });
   let linkAutocarga = baseUrl + 'app.html?' + params.toString();
 
-  let textoWA = `🚲 *COMPROBANTE ${codigo} - VALENTINO LOGÍSTICA*\n` +
-                `👤 *Cliente:* ${nom}\n` +
-                `🗺️ *Corredor:* ${nomZona}\n` +
-                `📍 *Retiro:* ${ret}\n` +
-                `🏁 *Entrega:* ${ent}\n` +
-                `📱 *Tel. Destinatario:* ${tel || '-'}\n` +
-                `💵 *Cobrar COD:* $${codNum}\n` +
-                `💰 *Tarifa Envío:* $${totalNum}\n\n` +
-                `⚡ *Cargar automático en App:*\n${linkAutocarga}`;
+  let textoWA = `*COMPROBANTE ${codigo} - VALENTINO LOGÍSTICA*\n` +
+    `*Cliente:* ${nom}\n` +
+    `*Corredor:* ${nonZona}\n` +
+    `*Retiro:* ${ret}\n` +
+    `*Entrega:* ${ent}\n` +
+    `*Tel. Destinatario:* ${tel || '-'}\n` +
+    `*Cobrar COD:* $${codNum}\n` +
+    `*Tarifa Envío:* $${totalNum}\n\n` +
+    `*Cargar automático en App:*\n${linkAutocarga}`;
 
-  document.getElementById('btn-wa-link').href = 'https://wa.me' + TELEFONO_WA + '?text=' + encodeURIComponent(textoWA);
+  let urlFinal = `https://whatsapp.com{TELEFONO_WA}&text=${encodeURIComponent(textoWA)}`;
+  
+  let btnWa = document.getElementById('btn-wa-link');
+  btnWa.href = urlFinal;
+  btnWa.setAttribute('target', '_blank');
+
   document.getElementById('form-box').style.display = 'none';
   document.getElementById('comp-box').style.display = 'block';
 }
@@ -261,3 +266,5 @@ calc();
 </script>
 </body>
 </html>
+
+
