@@ -247,11 +247,10 @@ function confirmarEncargo() {
     `*Tarifa Envío:* $${totalNum}\n\n` +
     `*Cargar automático en App:*\n${linkAutocarga}`;
 
-  let urlFinal = `https://whatsapp.com{TELEFONO_WA}&text=${encodeURIComponent(textoWA)}`;
-  
+    let urlFinal = 'https://wa.me' + TELEFONO_WA + '?text=' + encodeURIComponent(textoWA);
   let btnWa = document.getElementById('btn-wa-link');
   btnWa.href = urlFinal;
-  btnWa.setAttribute('target', '_blank');
+  
 
   document.getElementById('form-box').style.display = 'none';
   document.getElementById('comp-box').style.display = 'block';
