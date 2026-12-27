@@ -247,9 +247,12 @@ function confirmarEncargo() {
     `*Tarifa Envío:* $${totalNum}\n\n` +
     `*Cargar automático en App:*\n${linkAutocarga}`;
 
-    let urlFinal = 'https://wa.me' + TELEFONO_WA + '?text=' + encodeURIComponent(textoWA);
+      let urlFinal = 'https://wa.me'/ + TELEFONO_WA + '?text=' + encodeURIComponent(textoWA);
   let btnWa = document.getElementById('btn-wa-link');
+  btnWa.removeAttribute('target');
   btnWa.href = urlFinal;
+  btnWa.onclick = function() { window.location.href = urlFinal; return false; };
+  
   
 
   document.getElementById('form-box').style.display = 'none';
